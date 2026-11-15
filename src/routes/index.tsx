@@ -12,6 +12,7 @@ import { useOverrides, dateKey } from "@/hooks/use-overrides";
 import { DayDrawer } from "@/components/day-drawer";
 import { WeekView } from "@/components/week-view";
 import { MobileDayView, MobileWeekView } from "@/components/mobile-agenda-view";
+import { MobileDayTimeline } from "@/components/mobile-day-timeline";
 import { MobileMonthView } from "@/components/mobile-month-view";
 import { TimerWidget } from "@/components/timer-widget";
 import { QuickAddBar } from "@/components/quick-add-bar";
@@ -94,6 +95,9 @@ function CalendarPage() {
   const [open, setOpen] = useState(false);
   const [defaultStart, setDefaultStart] = useState<Date | undefined>();
   const [defaultEnd, setDefaultEnd] = useState<Date | undefined>();
+  const [mobileDayMode, setMobileDayModeState] = useState<"list" | "time">("list");
+  useEffect(() => { if (localStorage.getItem("mobile-day-mode") === "time") setMobileDayModeState("time"); }, []);
+  const setMobileDayMode = (m: "list" | "time") => { setMobileDayModeState(m); localStorage.setItem("mobile-day-mode", m); };
   const [editing, setEditing] = useState<EventRow | null>(null);
   const [editingOccurrence, setEditingOccurrence] = useState<{ start: Date; end: Date } | null>(null);
   const [drawerDate, setDrawerDate] = useState<Date | null>(null);
@@ -364,8 +368,22 @@ function CalendarPage() {
             {view === "day" && (
               <>
                 <div className="md:hidden">
-                  <MobileDayView date={cursor} events={visible.filter((e) => isSameDay(e.occurrence_start, cursor))}
-                    overrides={overrides} onEdit={openEdit} onAdd={openAdd} />
+                  <div className="mb-2 flex justify-end">
+                    <div className="inline-flex rounded-md border border-border p-0.5 text-xs">
+                      {(["list", "time"] as const).map((m) => (
+                        <button key={m} type="button" onClick={() => setMobileDayMode(m)}
+                          className={cn("min-h-9 rounded px-3", mobileDayMode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>
+                          {m === "list" ? "Lista" : "Tider"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {mobileDayMode === "time" ? (
+                    <MobileDayTimeline date={cursor} events={visible} onEdit={openEdit} onAddRange={openAdd} />
+                  ) : (
+                    <MobileDayView date={cursor} events={visible.filter((e) => isSameDay(e.occurrence_start, cursor))}
+                      overrides={overrides} onEdit={openEdit} onAdd={openAdd} />
+                  )}
                 </div>
                 <div className="hidden rounded-2xl border border-border bg-card p-2 md:block">
                   <button onClick={() => setDrawerDate(cursor)} className="w-full rounded-md bg-muted/40 p-3 text-sm text-muted-foreground hover:bg-muted">

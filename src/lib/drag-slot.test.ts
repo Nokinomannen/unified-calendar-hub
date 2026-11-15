@@ -14,3 +14,9 @@ describe("drag to create", () => {
     expect(slotRange(690, 600)).toEqual({ start: 600, end: 720 });
   });
 });
+
+describe("mobile timeline (56px/hour)", () => {
+  it("snaps finger position to half hours", () => {
+    expect(yToSlotMinutes(56 * 3 + 30, 56, 7, 23)).toBe(10 * 60 + 30);
+  });
+});
