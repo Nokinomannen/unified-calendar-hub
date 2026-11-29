@@ -6,8 +6,12 @@ export const Route = createFileRoute("/backend-access")({
   component: BackendAccessPage,
   head: () => ({
     meta: [
-      { title: "Access your backend settings" },
+      { title: "Backend settings — One Calendar" },
       { name: "description", content: "Step-by-step guide to find and access your backend (Lovable Cloud) project settings from the editor." },
+      { property: "og:title", content: "Backend settings — One Calendar" },
+      { property: "og:description", content: "Manage the services behind your private One calendar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

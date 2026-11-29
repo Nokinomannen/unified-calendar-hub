@@ -29,6 +29,13 @@
       "when": 1793218915588,
       "tag": "0003_day_focus_deletion_tombstone",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795955221427,
+      "tag": "0004_private_calendar_feed",
+      "breakpoints": true
     }
   ]
 }

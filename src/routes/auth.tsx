@@ -10,6 +10,15 @@ import { toast } from "sonner";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/auth")({
+  head: () => ({ meta: [
+    { title: "Sign in — One Calendar" },
+    { name: "description", content: "Sign in to your private One calendar." },
+    { property: "og:title", content: "Sign in — One Calendar" },
+    { property: "og:description", content: "Sign in to your private One calendar." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex, nofollow" },
+  ] }),
   validateSearch: (s: Record<string, unknown>): { next?: string } =>
     typeof s.next === "string" ? { next: s.next } : {},
   component: AuthPage,

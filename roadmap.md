@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Aktuell uppgift
+- [x] Privat ICS-länk för upptagna tider: säker åtkomst, kopiering, återkallning och tester.
 - [x] Testa en luftig mobilmånad med datumöversikt och vald dags event; lämna veckovy och desktop oförändrade.
 
 ## Pågående

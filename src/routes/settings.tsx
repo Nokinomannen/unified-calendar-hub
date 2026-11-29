@@ -7,6 +7,7 @@ import { CalendarColorSettings } from "@/components/calendar-colors";
 import { ReminderSettings } from "@/components/reminder-settings";
 import { RecentlyDeleted } from "@/components/recently-deleted";
 import { BackupExport } from "@/components/backup-export";
+import { CalendarFeedSettings } from "@/components/calendar-feed-settings";
 import { useSettings, useUpdateSettings, type ViewMode } from "@/hooks/use-settings";
 import { useActiveCalendars } from "@/hooks/use-calendar-data";
 import { useTheme } from "@/hooks/use-theme";
@@ -206,6 +207,7 @@ function SettingsPage() {
         <ReminderSettings />
 
         <Section title="Data">
+          <CalendarFeedSettings />
           <BackupExport />
           <RecentlyDeleted />
         </Section>

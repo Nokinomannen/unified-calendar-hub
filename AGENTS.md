@@ -7,3 +7,4 @@
 - Day focus/notes live in day_focus/day_notes; Notion (Work to-dos, Reflektioner) is touched only on explicit button presses in src/lib/day-focus.functions.ts, never on load, to keep background cost zero.
 - Soft-delete day_focus rows with deleted_at; hide them from active reads and mutations but retain their Notion links in sync's index to prevent re-import without deleting the user's Notion content.
 - Mobile drag-to-create (day timeline) starts only after a still long-press, so normal scrolling and swipe navigation stay unaffected.
+- ICS subscriptions use owner-managed hashed capabilities in calendar_feeds; authenticate the capability before reading only busy times, expand recurrence/overrides, and never log URLs or tokens. No polling or scheduled work is added; third-party clients control refresh.

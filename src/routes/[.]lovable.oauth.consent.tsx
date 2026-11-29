@@ -17,7 +17,15 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   validateSearch: (s: Record<string, unknown>) => ({
     authorization_id: typeof s.authorization_id === "string" ? s.authorization_id : "",
   }),
-  head: () => ({ meta: [{ title: "Connect an app — One Calendar" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Connect an app — One Calendar" },
+    { name: "description", content: "Approve external access to your One calendar." },
+    { property: "og:title", content: "Connect an app — One Calendar" },
+    { property: "og:description", content: "Approve external access to your One calendar." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   beforeLoad: async ({ search, location }) => {
     if (!search.authorization_id) throw new Error("Missing authorization_id");
     const { data } = await supabase.auth.getSession();
